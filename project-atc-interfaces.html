@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistive vs. Adaptive Interfaces in ATC — Jeevan Jayasuriya</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.83rem; color: var(--text-mid); text-decoration: none;
+      margin-bottom: 2rem; transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    /* ── Stat cards ── */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.1rem 1rem; text-align: center;
+    }
+    .stat b {
+      display: block; font-family: 'DM Serif Display', serif;
+      font-size: 1.7rem; font-weight: 400; color: var(--navy); line-height: 1.2;
+    }
+    .stat span { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ── Cards (same as Research page) ── */
+    .sub-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      margin-bottom: 1.5rem; transition: box-shadow 0.2s;
+    }
+    .sub-card:hover { box-shadow: 0 8px 28px rgba(15,27,53,0.08); }
+    .sub-card-header { padding: 1.25rem 1.5rem 0; display: flex; align-items: flex-start; gap: 10px; }
+    .sub-num {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent);
+      background: #e8f0fa; border: 1px solid #c8dcf5;
+      padding: 3px 9px; border-radius: 20px; white-space: nowrap;
+      margin-top: 3px; flex-shrink: 0;
+    }
+    .sub-title { font-size: 1rem; font-weight: 500; color: var(--navy); line-height: 1.35; }
+    .sub-card-body { padding: 0.75rem 1.5rem 1.5rem; }
+    .sub-text { font-size: 0.89rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 1rem; }
+    .sub-text:last-child { margin-bottom: 0; }
+    .sub-text strong { color: var(--text); }
+    .sub-text code {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 4px; padding: 1px 6px; font-size: 0.82rem;
+    }
+    .sub-list { padding-left: 1.25rem; margin-bottom: 1rem; }
+    .sub-list li { font-size: 0.89rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 0.35rem; }
+    .sub-list strong { color: var(--text); }
+
+    /* ── Images ── */
+    .sub-img {
+      width: 100%; border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: block; margin-bottom: 0.5rem; background: var(--surface2);
+    }
+    .img-caption { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem; }
+
+    /* ── Tags ── */
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+    .r-tag {
+      font-size: 0.72rem; padding: 3px 10px; border-radius: 20px;
+      background: var(--surface2); color: var(--text-mid); border: 1px solid var(--border);
+    }
+
+    /* ── Highlight box ── */
+    .finding-box {
+      background: linear-gradient(135deg, #e8f0fa, #f0f5fb);
+      border: 1px solid #c8dcf5; border-radius: var(--radius);
+      padding: 1rem 1.25rem; margin-top: 0.85rem;
+      font-size: 0.85rem; color: var(--navy); font-weight: 500;
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.7;
+    }
+
+    /* ── Status badge ── */
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 1px;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 20px; flex-shrink: 0;
+    }
+    .status-completed { background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border); }
+    .status-completed::before { content: '✓'; font-size: 0.65rem; font-weight: 700; }
+
+    /* ── Buttons ── */
+    .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+    .btn-row a {
+      font-size: 0.85rem; text-decoration: none; padding: 0.6rem 1.2rem;
+      border-radius: 999px; border: 1px solid var(--accent); color: var(--accent);
+      transition: all 0.15s;
+    }
+    .btn-row a:hover { background: #eef4fc; }
+    .btn-row a.primary { background: var(--accent); color: #fff; }
+    .btn-row a.primary:hover { opacity: 0.9; }
+
+    @media (max-width: 768px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Jeevan Jayasuriya</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="teaching.html">Teaching</a>
+    <a href="activities.html">Activities</a>
+    <a href="blog.html">Blog</a>
+    <a href="cv.html">CV</a>
+  </div>
+  <button class="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page">
+
+  <!-- ── Page Header (same style as Research page) ── -->
+  <div style="background:linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); padding:3.5rem 0 3rem;">
+    <div class="container">
+      <p class="section-label" style="color:var(--gold-lt);">Course project · ISyE 552</p>
+      <h1 style="font-family:'DM Serif Display',serif; font-size:2.4rem; color:#fff; line-height:1.2; margin-bottom:0.75rem;">
+        Assistive vs. Adaptive Interfaces in Air Traffic Control
+      </h1>
+      <p style="color:rgba(255,255,255,0.65); font-size:0.93rem; max-width:680px;">
+        UW–Madison · Spring 2026 · Jeevan Jayasuriya, Will Martin, Daniella Meneses
+      </p>
+
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.75rem;">
+        <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.85); font-size:0.78rem; padding:5px 14px; border-radius:20px;">✈️ Air Traffic Control</span>
+        <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.85); font-size:0.78rem; padding:5px 14px; border-radius:20px;">👁️ Eye Tracking</span>
+        <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.85); font-size:0.78rem; padding:5px 14px; border-radius:20px;">🧠 Workload</span>
+        <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.85); font-size:0.78rem; padding:5px 14px; border-radius:20px;">🤖 Adaptive Interfaces</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <a href="research.html" class="back-link">← Back to Research</a>
+
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:1.5rem;">
+        <span class="status-badge status-completed">Completed</span>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat"><b>10</b><span>participants</span></div>
+        <div class="stat"><b>3 × 2</b><span>displays × traffic levels</span></div>
+        <div class="stat"><b>30%</b><span>pupil-dilation trigger</span></div>
+        <div class="stat"><b>&lt; 0.001</b><span>p for lower workload</span></div>
+      </div>
+
+      <!-- 01 Why -->
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <span class="sub-num">01</span>
+          <div class="sub-title">Why</div>
+        </div>
+        <div class="sub-card-body">
+          <p class="sub-text">
+            Air traffic controllers scan many aircraft at once, and workload climbs quickly as traffic grows. Adaptive interfaces that change with the operator's state could help, but frequent or unexpected changes can also add confusion. We asked whether a small, workload-triggered change adds anything beyond simple, always-on aids.
+          </p>
+        </div>
+      </div>
+
+      <!-- 02 What we built -->
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <span class="sub-num">02</span>
+          <div class="sub-title">What We Built</div>
+        </div>
+        <div class="sub-card-body">
+          <p class="sub-text">
+            A radar-style simulation in <strong>Python (PsychoPy)</strong>. Aircraft moved across a map, and participants watched for pairs whose safety rings overlapped. They resolved each conflict by typing a command (for example <code>AC17+500</code>) to climb the higher aircraft 500 m.
+          </p>
+          <ul class="sub-list">
+            <li><strong>Baseline.</strong> A bare radar with no aids.</li>
+            <li><strong>Assistive.</strong> Altitude tags, projected flight paths and red highlights on aircraft at risk of collision.</li>
+            <li><strong>Adaptive.</strong> All the assistive aids, plus dimming of non-critical aircraft whenever workload ran high.</li>
+          </ul>
+          <img class="sub-img" src="https://jeevanrj.github.io/images/atc_interfaces.jpg"
+               alt="Three radar screenshots: baseline, assistive with altitudes, dotted paths and a red conflict pair, and adaptive with other aircraft dimmed around the red pair.">
+          <p class="img-caption">(a) Baseline, (b) Assistive, (c) Adaptive with non-critical aircraft dimmed.</p>
+          <div class="tag-row">
+            <span class="r-tag">PsychoPy</span>
+            <span class="r-tag">Radar Simulation</span>
+            <span class="r-tag">Conflict Resolution</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 How the adaptive display worked -->
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <span class="sub-num">03</span>
+          <div class="sub-title">How the Adaptive Display Worked</div>
+        </div>
+        <div class="sub-card-body">
+          <ul class="sub-list">
+            <li>A screen-based <strong>eye tracker</strong> streamed pupil diameter in real time.</li>
+            <li>Each participant's resting pupil size was recorded for one minute before the task.</li>
+            <li>Workload was the smoothed percentage of dilation above that baseline. Above <strong>30%</strong> (a threshold chosen from a pilot phase with 4 participants), aircraft not in conflict faded to 20% opacity. Below it, the standard assistive view returned.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="r-tag">Pupillometry</span>
+            <span class="r-tag">Real-time Adaptation</span>
+            <span class="r-tag">Workload Trigger</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 Study -->
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <span class="sub-num">04</span>
+          <div class="sub-title">Study Design</div>
+        </div>
+        <div class="sub-card-body">
+          <p class="sub-text">
+            Ten participants each completed six 3-minute blocks (three displays by low and high traffic) in counterbalanced order. We measured <strong>conflicts avoided</strong>, <strong>NASA-TLX</strong> workload, <strong>situation awareness (SART)</strong>, trust in automation, gaze entropy and <strong>heart rate variability (ECG)</strong>. Each outcome was analysed with a linear mixed model with traffic and display as fixed effects and participant as a random intercept.
+          </p>
+          <div class="tag-row">
+            <span class="r-tag">NASA-TLX</span>
+            <span class="r-tag">SART</span>
+            <span class="r-tag">Gaze Entropy</span>
+            <span class="r-tag">ECG · HRV</span>
+            <span class="r-tag">Linear Mixed Models</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 Results -->
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <span class="sub-num">05</span>
+          <div class="sub-title">Results</div>
+        </div>
+        <div class="sub-card-body">
+          <ul class="sub-list">
+            <li><strong>Lower workload.</strong> NASA-TLX dropped with both aided displays (p &lt; 0.001).</li>
+            <li><strong>More conflicts avoided, mostly in heavy traffic.</strong> Performance improved overall (p = 0.043), and the traffic × display interaction (p = 0.02) showed the gain came almost entirely under high traffic.</li>
+            <li><strong>No hidden cost.</strong> Situation awareness, trust and gaze entropy did not change across displays.</li>
+            <li><strong>Steadier stress response.</strong> Heart rate variability dropped in high traffic with the baseline and assistive displays but stayed stable with the adaptive one (interaction p = 0.004).</li>
+          </ul>
+          <img class="sub-img" src="https://jeevanrj.github.io/images/atc_results.png"
+               alt="Bar charts of normalized conflicts avoided and NASA-TLX workload by traffic level and display. Under high traffic, assistive and adaptive displays avoided far more conflicts than baseline.">
+          <p class="img-caption">Conflicts avoided (left) and NASA-TLX workload (right) by traffic level and display.</p>
+          <div class="finding-box">
+            💡 Well-designed static aids delivered most of the benefit. Minimal, predictable adaptation added a small further gain and a steadier stress response, without disrupting how people scanned the display.
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 Limitations -->
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <span class="sub-num">06</span>
+          <div class="sub-title">Limitations</div>
+        </div>
+        <div class="sub-card-body">
+          <p class="sub-text">
+            A small sample of student participants rather than trained controllers, short sessions, and adaptive support that switched on for different amounts of time per person (about 70% of conflicts on average). The adaptive vs. assistive difference was not significant and needs a larger study.
+          </p>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-row">
+        <a class="primary" href="files/ATC_Interfaces_Report_ISyE552.pdf" target="_blank">Read the full report (PDF)</a>
+        <a href="research.html#atc">← Back to Research</a>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- .page -->
+
+<footer>
+  <p>© 2026 Jeevan Jayasuriya · PhD Researcher, University of Wisconsin–Madison</p>
+  <div class="footer-links">
+    <a href="mailto:jayasuriyaar@wisc.edu">Email</a>
+    <a href="https://github.com/JeevanRJ" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/jeevanjayasuriya" target="_blank">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=gYFDPv8AAAAJ&hl=en" target="_blank">Google Scholar</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
